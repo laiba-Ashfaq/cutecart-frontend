@@ -1,13 +1,13 @@
-import { Button } from "@/components/ui/button"
-import { Heart, ShoppingCart } from "lucide-react"
-import { useCart } from "@/context/CartContext"
-import { motion } from "framer-motion"
-import { Link } from "react-router-dom"
+import { Button } from '@/components/ui/button';
+import { Heart, ShoppingCart } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 export function ProductCard({ product, index = 0 }) {
-  const { addToCart, addToWishlist, isInWishlist, isInCart } = useCart()
-  const inWishlist = isInWishlist(product.id)
-  const inCart = isInCart(product.id)
+  const { addToCart, addToWishlist, isInWishlist, isInCart } = useCart();
+  const inWishlist = isInWishlist(product.id);
+  const inCart = isInCart(product.id);
 
   return (
     <motion.div
@@ -35,11 +35,11 @@ export function ProductCard({ product, index = 0 }) {
         onClick={() => addToWishlist(product)}
         className={`absolute top-3 right-3 z-10 p-2 rounded-full transition-all duration-300 ${
           inWishlist
-            ? "bg-primary text-primary-foreground"
-            : "bg-card/80 backdrop-blur text-foreground hover:bg-primary hover:text-primary-foreground"
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-card/80 backdrop-blur text-foreground hover:bg-primary hover:text-primary-foreground'
         }`}
       >
-        <Heart className={`h-4 w-4 ${inWishlist ? "fill-current" : ""}`} />
+        <Heart className={`h-4 w-4 ${inWishlist ? 'fill-current' : ''}`} />
       </button>
 
       {/* Image */}
@@ -65,11 +65,9 @@ export function ProductCard({ product, index = 0 }) {
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-lg font-bold text-primary">
-            ${product.price.toFixed(2)}
-          </span>
+          <span className="text-lg font-bold text-primary">Rs. {product.price.toFixed(2)}</span>
           <Button
-            variant={inCart ? "secondary" : "cart"}
+            variant={inCart ? 'secondary' : 'cart'}
             size="icon"
             onClick={() => addToCart(product)}
           >
@@ -78,5 +76,5 @@ export function ProductCard({ product, index = 0 }) {
         </div>
       </div>
     </motion.div>
-  )
+  );
 }
