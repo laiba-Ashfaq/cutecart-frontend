@@ -1,18 +1,19 @@
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { ProductCard } from "@/components/ProductCard";
-import { products, categories } from "@/data/products";
-import { useState, useMemo } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { motion, AnimatePresence } from "framer-motion";
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { ProductCard } from '@/components/ProductCard';
+import { useProducts } from '@/data/useProducts';
+import { useState, useMemo } from 'react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Shop = () => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const { products, categories, loading, error } = useProducts();
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(null);
-  const [priceRange, setPriceRange] = useState([0, 50]);
-  const [sortBy, setSortBy] = useState("default");
+  const [priceRange, setPriceRange] = useState([0, 5000]);
+  const [sortBy, setSortBy] = useState('default');
   const [showFilters, setShowFilters] = useState(false);
 
   const filteredProducts = useMemo(() => {
@@ -23,7 +24,7 @@ const Shop = () => {
       result = result.filter(
         (p) =>
           p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.category.toLowerCase().includes(searchQuery.toLowerCase())
+          p.category.toLowerCase().includes(searchQuery.toLowerCase()),
       );
     }
 
@@ -33,31 +34,29 @@ const Shop = () => {
     }
 
     // Price filter
-    result = result.filter(
-      (p) => p.price >= priceRange[0] && p.price <= priceRange[1]
-    );
+    result = result.filter((p) => p.price >= priceRange[0] && p.price <= priceRange[1]);
 
     // Sort
     switch (sortBy) {
-      case "price-low":
+      case 'price-low':
         result.sort((a, b) => a.price - b.price);
         break;
-      case "price-high":
+      case 'price-high':
         result.sort((a, b) => b.price - a.price);
         break;
-      case "name":
+      case 'name':
         result.sort((a, b) => a.name.localeCompare(b.name));
         break;
     }
 
     return result;
-  }, [searchQuery, selectedCategory, priceRange, sortBy]);
+  }, [products, searchQuery, selectedCategory, priceRange, sortBy]);
 
   const clearFilters = () => {
-    setSearchQuery("");
+    setSearchQuery('');
     setSelectedCategory(null);
-    setPriceRange([0, 50]);
-    setSortBy("default");
+    setPriceRange([0, 5000]);
+    setSortBy('default');
   };
 
   return (
@@ -75,9 +74,7 @@ const Shop = () => {
             <h1 className="text-4xl font-bold mb-2">
               Our <span className="text-gradient">Collection</span> ✨
             </h1>
-            <p className="text-muted-foreground">
-              Discover adorable stationery for every occasion
-            </p>
+            <p className="text-muted-foreground">Discover adorable stationery for every occasion</p>
           </motion.div>
 
           {/* Search and Filters Bar */}
@@ -118,7 +115,7 @@ const Shop = () => {
             {showFilters && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
+                animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 className="mb-8 p-6 rounded-2xl bg-card shadow-card"
               >
@@ -138,14 +135,12 @@ const Shop = () => {
                         <button
                           key={cat.id}
                           onClick={() =>
-                            setSelectedCategory(
-                              selectedCategory === cat.name ? null : cat.name
-                            )
+                            setSelectedCategory(selectedCategory === cat.name ? null : cat.name)
                           }
                           className={`px-3 py-1.5 rounded-full text-sm transition-all ${
                             selectedCategory === cat.name
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                              ? 'bg-primary text-primary-foreground'
+                              : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
                           }`}
                         >
                           {cat.icon} {cat.name}
@@ -157,16 +152,14 @@ const Shop = () => {
                   {/* Price Range */}
                   <div>
                     <p className="text-sm font-medium mb-3">
-                      Price Range: ${priceRange[0]} - ${priceRange[1]}
+                      Price Range: Rs. {priceRange[0]} - Rs. {priceRange[1]}
                     </p>
                     <input
                       type="range"
                       min="0"
-                      max="50"
+                      max="5000"
                       value={priceRange[1]}
-                      onChange={(e) =>
-                        setPriceRange([priceRange[0], parseInt(e.target.value)])
-                      }
+                      onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
                       className="w-full accent-primary"
                     />
                   </div>
@@ -189,7 +182,7 @@ const Shop = () => {
               {searchQuery && (
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary text-sm">
                   "{searchQuery}"
-                  <button onClick={() => setSearchQuery("")}>
+                  <button onClick={() => setSearchQuery('')}>
                     <X className="h-3 w-3" />
                   </button>
                 </span>
@@ -213,9 +206,7 @@ const Shop = () => {
             <div className="text-center py-16">
               <p className="text-4xl mb-4">😢</p>
               <h3 className="text-xl font-semibold mb-2">No products found</h3>
-              <p className="text-muted-foreground">
-                Try adjusting your search or filters
-              </p>
+              <p className="text-muted-foreground">Try adjusting your search or filters</p>
               <Button variant="outline" onClick={clearFilters} className="mt-4">
                 Clear Filters
               </Button>
